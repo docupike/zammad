@@ -88,6 +88,18 @@ RSpec.describe Gql::Mutations::Ticket::ExternalReferences::IdoitUpObjectAdd, typ
 
         it_behaves_like 'graphql responds with forbidden'
       end
+
+      context 'when the agent may only read i-doit up' do
+        let(:agent) { create(:user, roles: [create(:role, permission_names: %w[ticket.agent idoit_up.reader])], groups: [ticket.group]) }
+
+        before { gql.execute(mutation, variables:) }
+
+        it_behaves_like 'graphql responds with forbidden'
+
+        it 'keeps the objects of the ticket' do
+          expect(ticket.reload.preferences).to include(idoit_up: { object_ids: %w[00000000Test0042] })
+        end
+      end
     end
 
     context 'without a ticket' do
@@ -101,6 +113,30 @@ RSpec.describe Gql::Mutations::Ticket::ExternalReferences::IdoitUpObjectAdd, typ
           expect(gql.result.data[:idoitUpObjects]).to contain_exactly(idoit_up_object)
         end
       end
+    end
+  end
+
+  context 'with a customer', authenticated_as: :customer do
+    let(:ticket) { create(:ticket, customer: customer, preferences: { idoit_up: { object_ids: ['00000000Test0042'] } }) }
+
+    context 'when the customer may edit i-doit up' do
+      let(:customer) { create(:customer, roles: [Role.find_by(name: 'Customer'), create(:role, permission_names: %w[idoit_up.editor])]) }
+
+      it 'adds the i-doit up object to their own ticket', aggregate_failures: true do
+        gql.execute(mutation, variables: variables)
+
+        expect(gql.result.data[:idoitUpObjects]).to contain_exactly(idoit_up_object)
+        expect(ticket.reload.preferences)
+          .to include(idoit_up: { object_ids: %w[00000000Test0042 00000000Test0026] })
+      end
+    end
+
+    context 'when the customer may only read i-doit up' do
+      let(:customer) { create(:customer, roles: [Role.find_by(name: 'Customer'), create(:role, permission_names: %w[idoit_up.reader])]) }
+
+      before { gql.execute(mutation, variables:) }
+
+      it_behaves_like 'graphql responds with forbidden'
     end
   end
 

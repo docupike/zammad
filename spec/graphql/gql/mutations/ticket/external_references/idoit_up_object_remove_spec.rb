@@ -70,6 +70,14 @@ RSpec.describe Gql::Mutations::Ticket::ExternalReferences::IdoitUpObjectRemove, 
 
         it_behaves_like 'graphql responds with forbidden'
       end
+
+      context 'when the agent may only read i-doit up' do
+        let(:agent) { create(:user, roles: [create(:role, permission_names: %w[ticket.agent idoit_up.reader])], groups: [ticket.group]) }
+
+        before { gql.execute(mutation, variables:) }
+
+        it_behaves_like 'graphql responds with forbidden'
+      end
     end
   end
 

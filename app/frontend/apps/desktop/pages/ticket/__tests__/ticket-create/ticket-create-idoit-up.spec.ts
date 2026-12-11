@@ -26,7 +26,7 @@ describe('Ticket create i-doit up links', () => {
         ui_task_mananger_max_task_count: 30,
         ui_ticket_create_available_types: ['phone-in', 'phone-out', 'email-out'],
       })
-      mockPermissions(['ticket.agent'])
+      mockPermissions(['ticket.agent', 'idoit_up.editor'])
       handleMockFormUpdaterQuery({
         pending_time: {
           show: false,
@@ -116,7 +116,7 @@ describe('Ticket create i-doit up links', () => {
     mockApplicationConfig({
       idoit_up_integration: true,
     })
-    mockPermissions(['ticket.agent'])
+    mockPermissions(['ticket.agent', 'idoit_up.editor'])
 
     const uid = getUuid()
     const view = await visitView(`/ticket/create/${uid}`)
@@ -127,7 +127,7 @@ describe('Ticket create i-doit up links', () => {
   })
 
   it('hides i-doit up integration when not available', async () => {
-    mockPermissions(['ticket.agent'])
+    mockPermissions(['ticket.agent', 'idoit_up.editor'])
 
     mockApplicationConfig({
       idoit_up_integration: false,
@@ -139,5 +139,22 @@ describe('Ticket create i-doit up links', () => {
     const sidebar = view.getByLabelText('Content sidebar')
 
     expect(within(sidebar).queryByRole('button', { name: 'i-doit up' })).not.toBeInTheDocument()
+  })
+
+  it('hides i-doit up integration from an agent who may only read i-doit up', async () => {
+    mockPermissions(['ticket.agent', 'idoit_up.reader'])
+
+    mockApplicationConfig({
+      idoit_up_integration: true,
+    })
+
+    const uid = getUuid()
+    const view = await visitView(`/ticket/create/${uid}`)
+
+    const sidebar = view.getByLabelText('Content sidebar')
+
+    await waitFor(() =>
+      expect(within(sidebar).queryByRole('button', { name: 'i-doit up' })).not.toBeInTheDocument(),
+    )
   })
 })

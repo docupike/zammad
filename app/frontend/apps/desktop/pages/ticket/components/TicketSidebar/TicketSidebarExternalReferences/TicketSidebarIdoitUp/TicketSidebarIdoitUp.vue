@@ -3,6 +3,9 @@
 <script setup lang="ts">
 import { computed, onMounted, watch, toRef } from 'vue'
 
+import { useSessionStore } from '#shared/stores/session.ts'
+
+import { IDOIT_UP_EDIT_PERMISSION } from '#desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarIdoitUp/permissions.ts'
 import TicketSidebarIdoitUpContent from '#desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarIdoitUp/TicketSidebarIdoitUpContent.vue'
 import type { ExternalReferencesFormValues } from '#desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/types.ts'
 import { usePersistentStates } from '#desktop/pages/ticket/composables/usePersistentStates.ts'
@@ -22,8 +25,12 @@ const { persistentStates } = usePersistentStates()
 
 const emit = defineEmits<TicketSidebarEmits>()
 
+const { hasPermission } = useSessionStore()
+
 const isTicketEditable = computed(
-  () => props.context.isTicketEditable?.value ?? true, // True for ticket create screen.
+  () =>
+    (props.context.isTicketEditable?.value ?? true) && // True for ticket create screen.
+    hasPermission(IDOIT_UP_EDIT_PERMISSION),
 )
 
 const isDarkMode = toRef(useThemeStore(), 'isDarkMode')
@@ -74,7 +81,8 @@ if (props.context.screenType === TicketSidebarScreenType.TicketDetailView) {
   )
 } else {
   onMounted(() => {
-    emit('show')
+    if (isTicketEditable.value) emit('show')
+    else emit('hide')
   })
 }
 </script>

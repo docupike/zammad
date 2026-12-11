@@ -144,7 +144,11 @@ class Service::Ticket::Create < Service::Base
   def preprocess_ticket_data!(ticket_data)
     if customer?(ticket_data[:group]&.id)
       ticket_data[:customer_id] = current_user.id
-      ticket_data.delete(:external_references)
+      external_references = ticket_data.delete(:external_references)
+
+      # i-doit up objects depend only on the i-doit up rights (see below), also for customers.
+      idoit_up_object_ids = external_references&.dig(:idoit_up)
+      ticket_data[:external_references] = { idoit_up: idoit_up_object_ids } if idoit_up_object_ids.present?
     end
 
     move_issue_trackers_links_to_preferences(ticket_data)
@@ -181,6 +185,8 @@ class Service::Ticket::Create < Service::Base
     end
 
     move_object_ids_to_preferences(ticket_data, external_references, :idoit)
+    return if !current_user.permissions?(IdoitUp::EDIT_PERMISSION)
+
     move_object_ids_to_preferences(ticket_data, external_references, :idoit_up)
   end
 

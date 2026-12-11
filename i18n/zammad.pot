@@ -982,16 +982,20 @@ msgstr ""
 msgid "Access the knowledge base reader features."
 msgstr ""
 
-#: db/seeds/permissions.rb:439
+#: db/seeds/permissions.rb:460
 msgid "Access the tickets as agent based on group access."
 msgstr ""
 
-#: db/seeds/permissions.rb:448
+#: db/seeds/permissions.rb:469
 msgid "Access tickets as customer."
 msgstr ""
 
 #: db/seeds/permissions.rb:372
 msgid "Access to the chat interface."
+msgstr ""
+
+#: db/seeds/permissions.rb:424
+msgid "Access to the i-doit up ticket sidebar."
 msgstr ""
 
 #: db/seeds/permissions.rb:402
@@ -1002,11 +1006,11 @@ msgstr ""
 msgid "Access to the phone interface."
 msgstr ""
 
-#: db/seeds/permissions.rb:424
+#: db/seeds/permissions.rb:445
 msgid "Access to the report interface."
 msgstr ""
 
-#: db/seeds/permissions.rb:430
+#: db/seeds/permissions.rb:451
 msgid "Access to the ticket interface."
 msgstr ""
 
@@ -1706,7 +1710,7 @@ msgstr ""
 msgid "Agent phone"
 msgstr ""
 
-#: db/seeds/permissions.rb:438
+#: db/seeds/permissions.rb:459
 #: db/seeds/settings.rb:1224
 msgid "Agent tickets"
 msgstr ""
@@ -2092,7 +2096,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/profile/appearance.jst.eco:3
 #: app/frontend/apps/desktop/components/layout/LayoutSidebar/LeftSidebar/AvatarMenu/plugins/appearance.ts:9
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/appearance.ts:6
-#: db/seeds/permissions.rb:461
+#: db/seeds/permissions.rb:482
 msgid "Appearance"
 msgstr ""
 
@@ -2785,7 +2789,7 @@ msgstr ""
 #: app/frontend/apps/mobile/pages/account/views/AccountOverview.vue:122
 #: app/frontend/apps/mobile/pages/account/views/PersonalSettingAvatar.vue:164
 #: app/frontend/shared/components/CommonUserAvatar/CommonUserAvatar.vue:114
-#: db/seeds/permissions.rb:475
+#: db/seeds/permissions.rb:496
 msgid "Avatar"
 msgstr ""
 
@@ -3467,7 +3471,7 @@ msgid "Change Customer"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_idoit.coffee:17
-#: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_idoit_up.coffee:20
+#: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_idoit_up.coffee:27
 msgid "Change Objects"
 msgstr ""
 
@@ -3506,7 +3510,7 @@ msgstr ""
 msgid "Change password"
 msgstr ""
 
-#: db/seeds/permissions.rb:493
+#: db/seeds/permissions.rb:514
 msgid "Change personal account password."
 msgstr ""
 
@@ -5150,7 +5154,7 @@ msgstr ""
 msgid "Customer sentiment"
 msgstr ""
 
-#: db/seeds/permissions.rb:447
+#: db/seeds/permissions.rb:468
 #: db/seeds/settings.rb:1233
 msgid "Customer tickets"
 msgstr ""
@@ -6563,7 +6567,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_profile/devices.coffee:3
 #: app/assets/javascripts/app/views/profile/devices.jst.eco:2
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/devices.ts:6
-#: db/seeds/permissions.rb:506
+#: db/seeds/permissions.rb:527
 msgid "Devices"
 msgstr ""
 
@@ -10251,7 +10255,7 @@ msgstr ""
 msgid "Invalid i-doit configuration (missing endpoint or api_token)."
 msgstr ""
 
-#: lib/idoit_up.rb:13
+#: lib/idoit_up.rb:16
 msgid "Invalid i-doit up configuration (missing endpoint or api_token)."
 msgstr ""
 
@@ -10717,7 +10721,7 @@ msgstr ""
 #: app/frontend/apps/desktop/components/KnowledgeBase/KnowledgeBaseAnswer/KnowledgeBaseAnswerAttributes.vue:97
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/locale.ts:6
 #: app/frontend/apps/mobile/pages/account/views/AccountOverview.vue:153
-#: db/seeds/permissions.rb:468
+#: db/seeds/permissions.rb:489
 msgid "Language"
 msgstr ""
 
@@ -11076,7 +11080,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_profile/linked_accounts.coffee:3
 #: app/assets/javascripts/app/views/popover/user.jst.eco:5
 #: app/assets/javascripts/app/views/widget/user.jst.eco:34
-#: db/seeds/permissions.rb:520
+#: db/seeds/permissions.rb:541
 msgid "Linked Accounts"
 msgstr ""
 
@@ -11159,7 +11163,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/ssl_certificate.coffee:46
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_git_issue.coffee:104
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_idoit.coffee:76
-#: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_idoit_up.coffee:207
+#: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_idoit_up.coffee:216
 #: app/assets/javascripts/app/controllers/widget/payload_example.coffee:34
 #: app/assets/javascripts/app/models/knowledge_base_answer_translation.coffee:61
 msgid "Loading failed."
@@ -11424,7 +11428,7 @@ msgstr ""
 msgid "Manage WhatsApp channel of your system."
 msgstr ""
 
-#: db/seeds/permissions.rb:559
+#: db/seeds/permissions.rb:580
 msgid "Manage access to New BETA UI switch."
 msgstr ""
 
@@ -11508,51 +11512,51 @@ msgstr ""
 msgid "Manage packages of your system."
 msgstr ""
 
-#: db/seeds/permissions.rb:514
+#: db/seeds/permissions.rb:535
 msgid "Manage personal API tokens."
 msgstr ""
 
-#: db/seeds/permissions.rb:462
+#: db/seeds/permissions.rb:483
 msgid "Manage personal appearance settings."
 msgstr ""
 
-#: db/seeds/permissions.rb:476
+#: db/seeds/permissions.rb:497
 msgid "Manage personal avatar settings."
 msgstr ""
 
-#: db/seeds/permissions.rb:548
+#: db/seeds/permissions.rb:569
 msgid "Manage personal calendar."
 msgstr ""
 
-#: db/seeds/permissions.rb:507
+#: db/seeds/permissions.rb:528
 msgid "Manage personal devices and sessions."
 msgstr ""
 
-#: db/seeds/permissions.rb:469
+#: db/seeds/permissions.rb:490
 msgid "Manage personal language settings."
 msgstr ""
 
-#: db/seeds/permissions.rb:521
+#: db/seeds/permissions.rb:542
 msgid "Manage personal linked accounts."
 msgstr ""
 
-#: db/seeds/permissions.rb:528
+#: db/seeds/permissions.rb:549
 msgid "Manage personal notifications settings."
 msgstr ""
 
-#: db/seeds/permissions.rb:483
+#: db/seeds/permissions.rb:504
 msgid "Manage personal out of office settings."
 msgstr ""
 
-#: db/seeds/permissions.rb:538
+#: db/seeds/permissions.rb:559
 msgid "Manage personal overviews."
 msgstr ""
 
-#: db/seeds/permissions.rb:455
+#: db/seeds/permissions.rb:476
 msgid "Manage personal settings."
 msgstr ""
 
-#: db/seeds/permissions.rb:500
+#: db/seeds/permissions.rb:521
 msgid "Manage personal two-factor authentication methods."
 msgstr ""
 
@@ -12457,7 +12461,7 @@ msgstr ""
 msgid "New BETA UI"
 msgstr ""
 
-#: db/seeds/permissions.rb:558
+#: db/seeds/permissions.rb:579
 msgid "New BETA UI Switch"
 msgstr ""
 
@@ -13410,7 +13414,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/notifications.ts:6
 #: app/frontend/apps/mobile/pages/account/components/AccountPushNotifications.vue:48
 #: app/frontend/apps/mobile/pages/online-notification/routes.ts:8
-#: db/seeds/permissions.rb:527
+#: db/seeds/permissions.rb:548
 msgid "Notifications"
 msgstr ""
 
@@ -13548,7 +13552,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/object_manager.coffee:345
 #: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarIdoit/TicketSidebarIdoit.vue:54
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarIdoitUp/TicketSidebarIdoitUp.vue:54
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/TicketSidebarExternalReferences/TicketSidebarIdoitUp/TicketSidebarIdoitUp.vue:61
 #: db/seeds/permissions.rb:293
 msgid "Objects"
 msgstr ""
@@ -14036,7 +14040,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_profile/out_of_office.coffee:3
 #: app/assets/javascripts/app/views/profile/out_of_office.jst.eco:2
-#: db/seeds/permissions.rb:482
+#: db/seeds/permissions.rb:503
 msgid "Out of Office"
 msgstr ""
 
@@ -14299,7 +14303,7 @@ msgstr ""
 #: app/frontend/apps/desktop/pages/personal-setting/views/PersonalSetting/plugins/password.ts:8
 #: app/frontend/apps/mobile/pages/authentication/components/LoginCredentialsForm.vue:53
 #: db/seeds/object_manager_attributes.rb:1480
-#: db/seeds/permissions.rb:492
+#: db/seeds/permissions.rb:513
 msgid "Password"
 msgstr ""
 
@@ -14981,7 +14985,7 @@ msgstr ""
 msgid "Profile language updated successfully."
 msgstr ""
 
-#: db/seeds/permissions.rb:454
+#: db/seeds/permissions.rb:475
 msgid "Profile settings"
 msgstr ""
 
@@ -16418,7 +16422,7 @@ msgstr ""
 #: app/assets/javascripts/app/views/integration/idoit_object_selector.jst.eco:3
 #: app/assets/javascripts/app/views/integration/idoit_up_object_selector.jst.eco:3
 #: app/assets/javascripts/app/views/knowledge_base/search_field_widget.jst.eco:1
-#: app/assets/javascripts/app/views/ticket_zoom/sidebar_idoit_up.jst.eco:3
+#: app/assets/javascripts/app/views/ticket_zoom/sidebar_idoit_up.jst.eco:4
 #: app/assets/javascripts/app/views/widget/text_module.jst.eco:4
 #: app/frontend/apps/desktop/pages/search/components/SearchContent.vue:644
 #: app/frontend/apps/mobile/pages/search/routes.ts:8
@@ -16774,6 +16778,14 @@ msgstr ""
 
 #: lib/external_data_source/errors.rb:28
 msgid "See HTTPLog for details."
+msgstr ""
+
+#: db/seeds/permissions.rb:433
+msgid "See and link i-doit up objects in the ticket sidebar."
+msgstr ""
+
+#: db/seeds/permissions.rb:439
+msgid "See i-doit up objects in the ticket sidebar, without linking them."
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/_ui_element/ticket_duplicate_detection.coffee:71
@@ -17324,7 +17336,7 @@ msgid "Shared draft"
 msgstr ""
 
 #: app/controllers/tickets_controller.rb:89
-#: app/services/service/ticket/create.rb:236
+#: app/services/service/ticket/create.rb:238
 #: app/services/service/ticket/update.rb:86
 msgid "Shared draft cannot be selected for this ticket."
 msgstr ""
@@ -18054,7 +18066,7 @@ msgid "Status import"
 msgstr ""
 
 #: app/assets/javascripts/app/views/ticket_zoom/sidebar_idoit.jst.eco:16
-#: app/assets/javascripts/app/views/ticket_zoom/sidebar_idoit_up_objects.jst.eco:13
+#: app/assets/javascripts/app/views/ticket_zoom/sidebar_idoit_up_objects.jst.eco:15
 msgid "Status:"
 msgstr ""
 
@@ -19330,15 +19342,15 @@ msgstr ""
 msgid "The i-doit up integration is disabled."
 msgstr ""
 
-#: lib/idoit_up.rb:171
+#: lib/idoit_up.rb:174
 msgid "The i-doit up integration requires a user with an email address."
 msgstr ""
 
-#: app/graphql/gql/mutations/ticket/external_references/idoit_up_object_add.rb:30
+#: app/graphql/gql/mutations/ticket/external_references/idoit_up_object_add.rb:27
 msgid "The i-doit up object could not be found."
 msgstr ""
 
-#: app/graphql/gql/mutations/ticket/external_references/idoit_up_object_add.rb:24
+#: app/graphql/gql/mutations/ticket/external_references/idoit_up_object_add.rb:21
 msgid "The i-doit up object is already present on the ticket."
 msgstr ""
 
@@ -19498,7 +19510,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_settings/form.coffee:91
 #: app/assets/javascripts/app/controllers/object_manager.coffee:342
 #: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_idoit.coffee:149
-#: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_idoit_up.coffee:267
+#: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_idoit_up.coffee:278
 #: app/assets/javascripts/app/controllers/user.coffee:244
 msgid "The object could not be updated."
 msgstr ""
@@ -19739,12 +19751,12 @@ msgid "The required event field 'execution' is unknown or missing."
 msgstr ""
 
 #: lib/idoit.rb:25
-#: lib/idoit_up.rb:23
+#: lib/idoit_up.rb:26
 msgid "The required field 'api_token' is missing from the config."
 msgstr ""
 
 #: lib/idoit.rb:26
-#: lib/idoit_up.rb:24
+#: lib/idoit_up.rb:27
 msgid "The required field 'endpoint' is missing from the config."
 msgstr ""
 
@@ -21693,7 +21705,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_profile/token_access.coffee:3
 #: app/assets/javascripts/app/views/api/access.jst.eco:6
 #: app/assets/javascripts/app/views/profile/token_access.jst.eco:2
-#: db/seeds/permissions.rb:513
+#: db/seeds/permissions.rb:534
 msgid "Token Access"
 msgstr ""
 
@@ -22012,7 +22024,7 @@ msgstr ""
 
 #: app/assets/javascripts/app/controllers/_manage/security.coffee:11
 #: app/assets/javascripts/app/views/profile/password.jst.eco:22
-#: db/seeds/permissions.rb:499
+#: db/seeds/permissions.rb:520
 msgid "Two-factor Authentication"
 msgstr ""
 
@@ -22072,7 +22084,7 @@ msgstr ""
 #: app/assets/javascripts/app/controllers/_channel/email.coffee:415
 #: app/assets/javascripts/app/controllers/_ui_element/object_manager_attribute.coffee:240
 #: app/assets/javascripts/app/controllers/getting_started/channel_email.coffee:79
-#: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_idoit_up.coffee:104
+#: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_idoit_up.coffee:113
 #: app/assets/javascripts/app/controllers/translation.coffee:288
 #: app/assets/javascripts/app/controllers/widget/ticket_bulk_form.coffee:70
 #: app/assets/javascripts/app/models/ai_agent.coffee:7
@@ -22098,7 +22110,7 @@ msgid "Type"
 msgstr ""
 
 #: app/assets/javascripts/app/views/ticket_zoom/sidebar_idoit.jst.eco:17
-#: app/assets/javascripts/app/views/ticket_zoom/sidebar_idoit_up_objects.jst.eco:14
+#: app/assets/javascripts/app/views/ticket_zoom/sidebar_idoit_up_objects.jst.eco:16
 msgid "Type:"
 msgstr ""
 
@@ -24747,9 +24759,18 @@ msgid "i-doit integration is not enabled"
 msgstr ""
 
 #: app/assets/javascripts/app/controllers/idoit_up_object_selector.coffee:5
-#: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_idoit_up.coffee:16
-#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/plugins/idoit_up.ts:11
+#: app/assets/javascripts/app/controllers/ticket_zoom/sidebar_idoit_up.coffee:21
+#: app/frontend/apps/desktop/pages/ticket/components/TicketSidebar/plugins/idoit_up.ts:12
+#: db/seeds/permissions.rb:423
 msgid "i-doit up"
+msgstr ""
+
+#: db/seeds/permissions.rb:432
+msgid "i-doit up Editor"
+msgstr ""
+
+#: db/seeds/permissions.rb:438
+msgid "i-doit up Reader"
 msgstr ""
 
 #: db/seeds/settings.rb:5438
@@ -24760,8 +24781,8 @@ msgstr ""
 msgid "i-doit up integration"
 msgstr ""
 
-#: app/graphql/gql/mutations/ticket/external_references/idoit_up_object_add.rb:12
-#: app/graphql/gql/mutations/ticket/external_references/idoit_up_object_remove.rb:12
+#: app/graphql/gql/mutations/ticket/external_references/idoit_up_object_add.rb:13
+#: app/graphql/gql/mutations/ticket/external_references/idoit_up_object_remove.rb:13
 #: app/graphql/gql/queries/autocomplete_search/idoit_up_object_types.rb:13
 #: app/graphql/gql/queries/ticket/external_references/idoit_up_object_list.rb:13
 #: app/graphql/gql/queries/ticket/external_references/idoit_up_object_search.rb:15

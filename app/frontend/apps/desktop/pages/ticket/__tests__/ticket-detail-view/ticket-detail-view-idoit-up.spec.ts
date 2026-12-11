@@ -12,7 +12,7 @@ import { mockTicketExternalReferencesIdoitUpObjectListQuery } from '#desktop/pag
 
 describe('Ticket detail view i-doit up integration', () => {
   it('displays i-doit up integration', async () => {
-    mockPermissions(['ticket.agent'])
+    mockPermissions(['ticket.agent', 'idoit_up.editor'])
 
     await mockApplicationConfig({
       idoit_up_integration: true,
@@ -30,7 +30,7 @@ describe('Ticket detail view i-doit up integration', () => {
   })
 
   it('hides i-doit up integration when not available', async () => {
-    mockPermissions(['ticket.agent'])
+    mockPermissions(['ticket.agent', 'idoit_up.editor'])
 
     mockTicketExternalReferencesIdoitUpObjectListQuery({
       ticketExternalReferencesIdoitUpObjectList: [],
@@ -41,6 +41,46 @@ describe('Ticket detail view i-doit up integration', () => {
     })
 
     const ticket = createDummyTicket()
+
+    mockTicketQuery({ ticket })
+
+    const view = await visitView('/tickets/1')
+
+    const sidebar = view.getByLabelText('Content sidebar')
+
+    expect(within(sidebar).queryByRole('button', { name: 'i-doit up' })).not.toBeInTheDocument()
+  })
+
+  it('displays linked i-doit up objects to an agent who may only read i-doit up', async () => {
+    mockPermissions(['ticket.agent', 'idoit_up.reader'])
+
+    mockTicketExternalReferencesIdoitUpObjectListQuery({
+      ticketExternalReferencesIdoitUpObjectList: [],
+    })
+
+    await mockApplicationConfig({
+      idoit_up_integration: true,
+    })
+
+    const ticket = createDummyTicket({ preferences: { idoit_up: { object_ids: ['42'] } } })
+
+    mockTicketQuery({ ticket })
+
+    const view = await visitView('/tickets/1')
+
+    const sidebar = view.getByLabelText('Content sidebar')
+
+    expect(within(sidebar).getByRole('button', { name: 'i-doit up' })).toBeInTheDocument()
+  })
+
+  it('hides i-doit up integration from an agent without an i-doit up permission', async () => {
+    mockPermissions(['ticket.agent'])
+
+    await mockApplicationConfig({
+      idoit_up_integration: true,
+    })
+
+    const ticket = createDummyTicket({ preferences: { idoit_up: { object_ids: ['42'] } } })
 
     mockTicketQuery({ ticket })
 

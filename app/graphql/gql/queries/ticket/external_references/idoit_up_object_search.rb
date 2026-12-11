@@ -11,7 +11,7 @@ module Gql::Queries
 
     type [Gql::Types::Ticket::ExternalReferences::IdoitUpObjectType], null: false
 
-    requires_permission 'ticket.agent'
+    requires_permission(*IdoitUp::READ_PERMISSIONS)
     requires_enabled_setting 'idoit_up_integration', error_message: __('i-doit up integration is not enabled')
 
     def resolve(query: '', limit: 10, idoit_up_type_id: nil)

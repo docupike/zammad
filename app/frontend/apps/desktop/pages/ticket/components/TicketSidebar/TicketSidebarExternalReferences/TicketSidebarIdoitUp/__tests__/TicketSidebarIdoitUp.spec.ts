@@ -6,6 +6,7 @@ import { computed, ref } from 'vue'
 
 import renderComponent from '#tests/support/components/renderComponent.ts'
 import { mockApplicationConfig } from '#tests/support/mock-applicationConfig.ts'
+import { mockPermissions } from '#tests/support/mock-permissions.ts'
 import { mockUserCurrent } from '#tests/support/mock-userCurrent.ts'
 import { mockRouterHooks } from '#tests/support/mock-vue-router.ts'
 import { waitForNextTick } from '#tests/support/utils.ts'
@@ -36,6 +37,10 @@ vi.mock('#shared/server/apollo/client.ts', () => ({
 }))
 
 mockRouterHooks()
+
+beforeEach(() => {
+  mockPermissions(['ticket.agent', 'idoit_up.editor'])
+})
 
 const mockedData = [
   {
@@ -319,6 +324,18 @@ describe('TicketSidebarIdoitUp', () => {
 
     expect(wrapper.queryByRole('button', { name: 'Unlink object' })).not.toBeInTheDocument()
 
+    expect(wrapper.queryByRole('button', { name: 'Action menu button' })).not.toBeInTheDocument()
+  })
+
+  it('does not allow adding or removing objects if the agent may only read i-doit up', async () => {
+    mockPermissions(['ticket.agent', 'idoit_up.reader'])
+
+    const wrapper = renderIdoitSidebar(true)
+
+    await waitForNextTick()
+
+    expect(await wrapper.findByText('Object 1')).toBeInTheDocument()
+    expect(wrapper.queryByRole('button', { name: 'Unlink object' })).not.toBeInTheDocument()
     expect(wrapper.queryByRole('button', { name: 'Action menu button' })).not.toBeInTheDocument()
   })
 

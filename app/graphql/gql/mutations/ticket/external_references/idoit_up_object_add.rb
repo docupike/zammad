@@ -4,16 +4,13 @@ module Gql::Mutations
   class Ticket::ExternalReferences::IdoitUpObjectAdd < BaseMutation
     description 'Add i-doit up objects to a ticket or just resolve them for ticket creation.'
 
-    argument :ticket_id,           GraphQL::Types::ID, required: false, loads: Gql::Types::TicketType, loads_pundit_method: :agent_update_access?, description: 'The related ticket for the i-doit up objects'
+    argument :ticket_id,           GraphQL::Types::ID, required: false, loads: Gql::Types::TicketType, loads_pundit_method: :update?, description: 'The related ticket for the i-doit up objects'
     argument :idoit_up_object_ids, [String], description: 'The i-doit up objects to add'
 
     field :idoit_up_objects, [Gql::Types::Ticket::ExternalReferences::IdoitUpObjectType], description: 'The added / resolved i-doit up objects'
 
+    requires_permission IdoitUp::EDIT_PERMISSION
     requires_enabled_setting 'idoit_up_integration', error_message: __('i-doit up integration is not enabled')
-
-    def authorized?(idoit_up_object_ids:, ticket: nil)
-      ticket.present? || context.current_user.permissions?('ticket.agent')
-    end
 
     def resolve(idoit_up_object_ids:, ticket: nil)
       results = []

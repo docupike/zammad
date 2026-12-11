@@ -5,24 +5,28 @@ class SidebarIdoitUp extends App.Controller
   sidebarItem: =>
     return if !@Config.get('idoit_up_integration')
 
-    isAgentTicketZoom   = (@ticket and @ticket.currentView() is 'agent')
-    isAgentTicketCreate = (!@ticket and @taskKey and @taskKey.match('TicketCreateScreen-'))
+    # Registered for the ticket zoom and both ticket create screens (agent and customer).
+    isTicketCreate = !@ticket
 
-    return if !isAgentTicketZoom and !isAgentTicketCreate
+    # Only the i-doit up rights decide (agent or customer view alike), same rules as
+    # IdoitUp::READ_PERMISSIONS / IdoitUp::EDIT_PERMISSION in the backend.
+    return if !@permissionCheck(['idoit_up.reader', 'idoit_up.editor'])
+    @editable = @permissionCheck('idoit_up.editor')
+    return if isTicketCreate and !@editable
 
     @item = {
       name: 'idoit_up'
       badgeIcon: 'idoit-up'
       sidebarHead: __('i-doit up')
       sidebarCallback: @showObjects
-      sidebarActions: [
-        {
-          title:    __('Change Objects')
-          name:     'objects-change'
-          callback: @changeObjects
-        },
-      ]
+      sidebarActions: []
     }
+    if @editable
+      @item.sidebarActions.push(
+        title:    __('Change Objects')
+        name:     'objects-change'
+        callback: @changeObjects
+      )
     @item
 
   changeObjects: =>
@@ -62,9 +66,13 @@ class SidebarIdoitUp extends App.Controller
   # object list, so typing/searching does not wipe the search field
   renderSidebar: =>
     @currentPage = 0
-    @html(App.view('ticket_zoom/sidebar_idoit_up')())
+    @html(App.view('ticket_zoom/sidebar_idoit_up')(editable: @editable))
 
     @el.off('keyup.idoitUp change.idoitUp click.idoitUp')
+    if !@editable
+      @showObjectsContent()
+      return
+
     @el.on('keyup.idoitUp', 'input.js-searchField', @onSearchChange)
     @el.on('change.idoitUp', '.js-search input.js-shadow', @onSearchChange)
     @el.on('click.idoitUp', '.js-result .js-object', (e) =>
@@ -217,7 +225,8 @@ class SidebarIdoitUp extends App.Controller
 
   renderList: (objects) =>
     @el.find('.js-objectList').html(App.view('ticket_zoom/sidebar_idoit_up_objects')(
-      objects: objects
+      objects:  objects
+      editable: @editable
     ))
 
   showError: (message) =>
@@ -236,7 +245,17 @@ class SidebarIdoitUp extends App.Controller
       @updateTicket(@ticket.id, @objectIds)
     @showObjectsContent()
 
+  # Zammad drops the preferences of tickets that non-agents create (TicketsController#create),
+  # so for them the objects are stored once the ticket exists.
+  commit: (args) =>
+    return if !@editable
+    return if @permissionCheck('ticket.agent')
+    return if !args || !args.ticket_id
+    return if _.isEmpty(@objectIds)
+    @updateTicket(args.ticket_id, @objectIds)
+
   postParams: (args) =>
+    return if !@editable
     return if !args.ticket
     return if args.ticket.created_at
     return if !@objectIds

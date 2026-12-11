@@ -8,6 +8,10 @@ class IdoitUp
   OAUTH_CONNECTOR = 'zammad'.freeze
   BRIDGE_PATH     = '/api/bridge'.freeze
 
+  # Only these rights decide, whatever else a role may (agent or customer).
+  EDIT_PERMISSION  = 'idoit_up.editor'.freeze
+  READ_PERMISSIONS = ['idoit_up.reader', EDIT_PERMISSION].freeze
+
 =begin
 
 Verify connectivity to the add-on by fetching the class list as the admin.

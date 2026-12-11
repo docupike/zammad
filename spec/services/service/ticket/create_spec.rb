@@ -384,6 +384,35 @@ RSpec.describe Service::Ticket::Create, current_user_id: -> { user.id } do
         it 'adds i-doit up object ids' do
           expect(service_result.preferences).to eq({ 'idoit_up' => { 'object_ids' => ['00000000Test0042'] } })
         end
+
+        context 'when the agent may only read i-doit up' do
+          let(:user) { create(:user, roles: [create(:role, permission_names: %w[ticket.agent idoit_up.reader])], groups: [group]) }
+
+          it 'adds no i-doit up object ids' do
+            expect(service_result.preferences).to be_blank
+          end
+        end
+
+        context 'when a customer may edit i-doit up' do
+          let(:user) { create(:customer, roles: [Role.find_by(name: 'Customer'), create(:role, permission_names: %w[idoit_up.editor])]) }
+
+          before { ticket_data[:customer] = user }
+
+          it 'adds only the i-doit up object ids', :aggregate_failures do
+            expect(service_result.preferences).to eq({ 'idoit_up' => { 'object_ids' => ['00000000Test0042'] } })
+            expect(service_result.customer).to eq(user)
+          end
+        end
+
+        context 'when a customer may only read i-doit up' do
+          let(:user) { create(:customer, roles: [Role.find_by(name: 'Customer'), create(:role, permission_names: %w[idoit_up.reader])]) }
+
+          before { ticket_data[:customer] = user }
+
+          it 'adds no i-doit up object ids' do
+            expect(service_result.preferences).to be_blank
+          end
+        end
       end
     end
   end

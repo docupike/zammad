@@ -70,6 +70,48 @@ RSpec.describe Gql::Queries::Ticket::ExternalReferences::IdoitUpObjectList, type
         expect(gql.result.error_type).to eq(GraphQL::Schema::Validator::ValidationFailedError)
       end
     end
+
+    context 'when the agent may only read i-doit up' do
+      let(:agent) { create(:user, roles: [create(:role, permission_names: %w[ticket.agent idoit_up.reader])], groups: [ticket.group]) }
+
+      it 'returns i-doit up objects' do
+        expect(gql.result.data).to eq([idoit_up_object])
+      end
+    end
+
+    context 'when the agent has no i-doit up permission' do
+      let(:agent) { create(:user, roles: [create(:role, permission_names: %w[ticket.agent])], groups: [ticket.group]) }
+
+      it 'raises an error' do
+        expect(gql.result.error_type).to eq(Exceptions::Forbidden)
+      end
+    end
+  end
+
+  context 'with a customer', authenticated_as: :customer do
+    let(:ticket) { create(:ticket, customer: customer, preferences: { idoit_up: { object_ids: ['00000000Test0026'] } }) }
+
+    before do
+      Setting.set('idoit_up_integration', true)
+      allow(IdoitUp).to receive(:query).with('cmdb.objects', { ids: ['00000000Test0026'] }, user: customer).and_return({ 'result' => [idoit_up_api_object] })
+      gql.execute(query, variables: variables)
+    end
+
+    context 'when the customer may read i-doit up' do
+      let(:customer) { create(:customer, roles: [Role.find_by(name: 'Customer'), create(:role, permission_names: %w[idoit_up.reader])]) }
+
+      it 'returns i-doit up objects' do
+        expect(gql.result.data).to eq([idoit_up_object])
+      end
+    end
+
+    context 'when the customer has no i-doit up permission' do
+      let(:customer) { create(:customer) }
+
+      it 'raises an error' do
+        expect(gql.result.error_type).to eq(Exceptions::Forbidden)
+      end
+    end
   end
 
   context 'when unauthenticated' do

@@ -419,6 +419,27 @@ Permission.create_if_not_exists(
   preferences:  { prio: 1530 }
 )
 Permission.create_if_not_exists(
+  name:        'idoit_up',
+  label:       __('i-doit up'),
+  description: __('Access to the i-doit up ticket sidebar.'),
+  preferences: {
+    prio:     1533,
+    disabled: true,
+  }
+)
+Permission.create_if_not_exists(
+  name:        'idoit_up.editor',
+  label:       __('i-doit up Editor'),
+  description: __('See and link i-doit up objects in the ticket sidebar.'),
+  preferences: { prio: 1535 }
+)
+Permission.create_if_not_exists(
+  name:        'idoit_up.reader',
+  label:       __('i-doit up Reader'),
+  description: __('See i-doit up objects in the ticket sidebar, without linking them.'),
+  preferences: { prio: 1537 }
+)
+Permission.create_if_not_exists(
   name:        'report',
   label:       __('Report'),
   description: __('Access to the report interface.'),
@@ -579,6 +600,7 @@ agent.permission_grant('ticket.agent')
 agent.permission_grant('chat.agent')
 agent.permission_grant('cti.agent')
 agent.permission_grant('knowledge_base.reader')
+agent.permission_grant('idoit_up.editor')
 
 customer = Role.find_by(name: 'Customer')
 customer.permission_grant('user_preferences.password')
